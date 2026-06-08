@@ -41,25 +41,29 @@ class _CryptoSearchFieldState extends State<CryptoSearchField> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
-      child: TextField(
-        controller: _controller,
-        onChanged: widget.onChanged,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          hintText: 'Пошук за назвою або тікером',
-          prefixIcon: const Icon(Icons.search_rounded),
-          suffixIcon: _controller.text.isEmpty
-              ? null
-              : IconButton(
-                  tooltip: 'Очистити',
-                  onPressed: () {
-                    _controller.clear();
-                    widget.onChanged('');
-                    setState(() {});
-                  },
-                  icon: const Icon(Icons.close_rounded),
-                ),
-        ),
+      child: ValueListenableBuilder<TextEditingValue>(
+        valueListenable: _controller,
+        builder: (context, value, _) {
+          return TextField(
+            controller: _controller,
+            onChanged: widget.onChanged,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: 'Пошук за назвою або тікером',
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: value.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Очистити',
+                      onPressed: () {
+                        _controller.clear();
+                        widget.onChanged('');
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+            ),
+          );
+        },
       ),
     );
   }

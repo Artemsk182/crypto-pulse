@@ -18,6 +18,7 @@ class CoinDetailsPage extends StatelessWidget {
     return Consumer<CoinDetailsViewModel>(
       builder: (context, viewModel, _) {
         final coin = viewModel.coin;
+        final errorMessage = viewModel.errorMessage;
 
         return Scaffold(
           appBar: AppBar(
@@ -47,9 +48,9 @@ class CoinDetailsPage extends StatelessWidget {
                 isFavorite: coin.isFavorite,
                 onPressed: viewModel.toggleFavorite,
               ),
-              if (viewModel.errorMessage != null) ...[
+              if (errorMessage != null) ...[
                 const SizedBox(height: 12),
-                ErrorBanner(message: viewModel.errorMessage!),
+                ErrorBanner(message: errorMessage),
               ],
               const SizedBox(height: 18),
               DetailsStatsGrid(
@@ -77,16 +78,12 @@ class CoinDetailsPage extends StatelessWidget {
                   DetailStat(
                     icon: Icons.vertical_align_top_rounded,
                     label: 'High 24h',
-                    value: coin.high24h == null
-                        ? 'N/A'
-                        : MarketFormatters.usd(coin.high24h!),
+                    value: _formatNullableUsd(coin.high24h),
                   ),
                   DetailStat(
                     icon: Icons.vertical_align_bottom_rounded,
                     label: 'Low 24h',
-                    value: coin.low24h == null
-                        ? 'N/A'
-                        : MarketFormatters.usd(coin.low24h!),
+                    value: _formatNullableUsd(coin.low24h),
                   ),
                   DetailStat(
                     icon: Icons.schedule_rounded,
@@ -105,5 +102,9 @@ class CoinDetailsPage extends StatelessWidget {
         );
       },
     );
+  }
+
+  String _formatNullableUsd(double? value) {
+    return value == null ? 'N/A' : MarketFormatters.usd(value);
   }
 }

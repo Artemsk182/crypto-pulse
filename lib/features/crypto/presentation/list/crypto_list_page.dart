@@ -19,6 +19,8 @@ class CryptoListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<CryptoListViewModel>(
       builder: (context, viewModel, _) {
+        final errorMessage = viewModel.errorMessage;
+
         return Scaffold(
           appBar: AppBar(
             title: const Text('Crypto Pulse'),
@@ -40,9 +42,9 @@ class CryptoListPage extends StatelessWidget {
           ),
           body: Column(
             children: [
-              if (viewModel.errorMessage != null)
+              if (errorMessage != null)
                 ErrorBanner(
-                  message: viewModel.errorMessage!,
+                  message: errorMessage,
                   onDismissed: viewModel.clearError,
                 ),
               Expanded(

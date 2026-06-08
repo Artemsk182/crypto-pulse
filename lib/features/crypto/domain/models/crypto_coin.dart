@@ -31,39 +31,38 @@ class CryptoCoin {
 
   factory CryptoCoin.fromMarketJson(Map<String, dynamic> json) {
     return CryptoCoin(
-      id: json['id'] as String,
-      symbol: (json['symbol'] as String).toUpperCase(),
-      name: json['name'] as String,
-      imageUrl: json['image'] as String? ?? '',
+      id: _readString(json['id']),
+      symbol: _readString(json['symbol']).toUpperCase(),
+      name: _readString(json['name']),
+      imageUrl: _readString(json['image']),
       currentPrice: _readRequiredDouble(json['current_price']),
       marketCap: _readRequiredDouble(json['market_cap']),
-      marketCapRank: (json['market_cap_rank'] as num?)?.toInt() ?? 0,
+      marketCapRank: _readInt(json['market_cap_rank']),
       high24h: _readNullableDouble(json['high_24h']),
       low24h: _readNullableDouble(json['low_24h']),
       priceChangePercentage24h: _readNullableDouble(
         json['price_change_percentage_24h'],
       ),
-      lastUpdated:
-          DateTime.tryParse(json['last_updated'] as String? ?? '') ??
-          DateTime.now().toUtc(),
+      lastUpdated: _readDateTime(json['last_updated']),
     );
   }
 
   factory CryptoCoin.fromDatabaseMap(Map<String, Object?> map) {
     return CryptoCoin(
-      id: map['id'] as String,
-      symbol: map['symbol'] as String,
-      name: map['name'] as String,
-      imageUrl: map['image_url'] as String,
-      currentPrice: (map['current_price'] as num).toDouble(),
-      marketCap: (map['market_cap'] as num).toDouble(),
-      marketCapRank: (map['market_cap_rank'] as num).toInt(),
-      high24h: (map['high_24h'] as num?)?.toDouble(),
-      low24h: (map['low_24h'] as num?)?.toDouble(),
-      priceChangePercentage24h: (map['price_change_percentage_24h'] as num?)
-          ?.toDouble(),
-      lastUpdated: DateTime.parse(map['last_updated'] as String),
-      description: map['description'] as String?,
+      id: _readString(map['id']),
+      symbol: _readString(map['symbol']),
+      name: _readString(map['name']),
+      imageUrl: _readString(map['image_url']),
+      currentPrice: _readRequiredDouble(map['current_price']),
+      marketCap: _readRequiredDouble(map['market_cap']),
+      marketCapRank: _readInt(map['market_cap_rank']),
+      high24h: _readNullableDouble(map['high_24h']),
+      low24h: _readNullableDouble(map['low_24h']),
+      priceChangePercentage24h: _readNullableDouble(
+        map['price_change_percentage_24h'],
+      ),
+      lastUpdated: _readDateTime(map['last_updated']),
+      description: _readNullableString(map['description']),
     );
   }
 
@@ -131,5 +130,32 @@ class CryptoCoin {
     }
 
     return null;
+  }
+
+  static int _readInt(Object? value) {
+    if (value is num) {
+      return value.toInt();
+    }
+
+    return 0;
+  }
+
+  static String _readString(Object? value) {
+    return value is String ? value : '';
+  }
+
+  static String? _readNullableString(Object? value) {
+    return value is String && value.isNotEmpty ? value : null;
+  }
+
+  static DateTime _readDateTime(Object? value) {
+    if (value is String) {
+      final parsedValue = DateTime.tryParse(value);
+      if (parsedValue != null) {
+        return parsedValue;
+      }
+    }
+
+    return DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
   }
 }

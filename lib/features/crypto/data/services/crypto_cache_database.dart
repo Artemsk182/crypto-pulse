@@ -92,7 +92,7 @@ class CryptoCacheDatabase {
     try {
       final databasePath = await getDatabasesPath();
       final fullPath = path.join(databasePath, 'crypto_tracker.sqlite');
-      _database = await openDatabase(
+      final database = await openDatabase(
         fullPath,
         version: 1,
         onCreate: (database, _) async {
@@ -100,8 +100,9 @@ class CryptoCacheDatabase {
           await _insertSeedRows(database);
         },
       );
+      _database = database;
 
-      return _database!;
+      return database;
     } on Object catch (error) {
       throw CacheException('Unable to open local SQLite cache.', cause: error);
     }
@@ -115,9 +116,17 @@ class CryptoCacheDatabase {
       whereArgs: [''],
     );
 
-    return {
-      for (final row in rows) row['id'] as String: row['description'] as String,
-    };
+    return Map<String, String>.fromEntries(
+      rows.map((row) {
+        final id = row['id'];
+        final description = row['description'];
+        if (id is String && description is String) {
+          return MapEntry(id, description);
+        }
+
+        return null;
+      }).whereType<MapEntry<String, String>>(),
+    );
   }
 
   Future<void> _insertSeedRows(Database database) async {

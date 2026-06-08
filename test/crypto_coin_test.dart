@@ -47,5 +47,25 @@ void main() {
       expect(favoriteCoin.description, 'Layer 1 network');
       expect(favoriteCoin.isFavorite, isTrue);
     });
+
+    test('uses safe defaults for malformed market payloads', () {
+      final coin = CryptoCoin.fromMarketJson({
+        'id': 42,
+        'symbol': null,
+        'name': null,
+        'current_price': 'unknown',
+        'market_cap_rank': 'first',
+        'last_updated': 'not-a-date',
+      });
+
+      expect(coin.id, '');
+      expect(coin.symbol, '');
+      expect(coin.currentPrice, 0);
+      expect(coin.marketCapRank, 0);
+      expect(
+        coin.lastUpdated,
+        DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+      );
+    });
   });
 }

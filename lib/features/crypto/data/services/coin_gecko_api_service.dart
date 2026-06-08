@@ -37,6 +37,7 @@ class CoinGeckoApiService {
     return payload
         .whereType<Map<String, dynamic>>()
         .map(CryptoCoin.fromMarketJson)
+        .where((coin) => coin.id.isNotEmpty && coin.symbol.isNotEmpty)
         .toList(growable: false);
   }
 
@@ -70,8 +71,10 @@ class CoinGeckoApiService {
       return null;
     }
 
-    final englishDescription = description['en'] as String?;
-    return _stripHtml(englishDescription).trim();
+    final englishDescription = description['en'];
+    return _stripHtml(
+      englishDescription is String ? englishDescription : null,
+    ).trim();
   }
 
   Map<String, String> get _headers {
