@@ -55,7 +55,9 @@ class CryptoListPage extends StatelessWidget {
                       : CryptoListBody(
                           coins: viewModel.filteredCoins,
                           searchQuery: viewModel.searchQuery,
+                          filter: viewModel.filter,
                           onSearchChanged: viewModel.setSearchQuery,
+                          onFilterChanged: viewModel.setFilter,
                           onCoinSelected: (coin) =>
                               _openDetails(context, coin, viewModel),
                           onFavoritePressed: viewModel.toggleFavorite,

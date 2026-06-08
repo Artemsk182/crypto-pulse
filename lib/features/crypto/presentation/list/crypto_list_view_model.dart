@@ -6,6 +6,8 @@ import '../../domain/models/crypto_coin.dart';
 
 enum CryptoListStatus { bootstrapping, ready, failure }
 
+enum CryptoListFilter { all, favorites }
+
 class CryptoListViewModel extends ChangeNotifier {
   CryptoListViewModel({required CryptoRepository repository})
     : _repository = repository;
@@ -14,6 +16,7 @@ class CryptoListViewModel extends ChangeNotifier {
 
   List<CryptoCoin> _coins = const [];
   String _searchQuery = '';
+  CryptoListFilter _filter = CryptoListFilter.all;
   CryptoListStatus _status = CryptoListStatus.bootstrapping;
   bool _isRefreshing = false;
   bool _hasBootstrapped = false;
@@ -23,6 +26,7 @@ class CryptoListViewModel extends ChangeNotifier {
   CryptoListStatus get status => _status;
   List<CryptoCoin> get coins => _coins;
   String get searchQuery => _searchQuery;
+  CryptoListFilter get filter => _filter;
   bool get isRefreshing => _isRefreshing;
   String? get errorMessage => _errorMessage;
 
@@ -32,11 +36,15 @@ class CryptoListViewModel extends ChangeNotifier {
 
   List<CryptoCoin> get filteredCoins {
     final query = _searchQuery.trim().toLowerCase();
+    final scopedCoins = _filter == CryptoListFilter.favorites
+        ? _coins.where((coin) => coin.isFavorite)
+        : _coins;
+
     if (query.isEmpty) {
-      return _coins;
+      return scopedCoins.toList(growable: false);
     }
 
-    return _coins
+    return scopedCoins
         .where((coin) {
           return coin.name.toLowerCase().contains(query) ||
               coin.symbol.toLowerCase().contains(query);
@@ -121,6 +129,15 @@ class CryptoListViewModel extends ChangeNotifier {
     }
 
     _searchQuery = value;
+    notifyListeners();
+  }
+
+  void setFilter(CryptoListFilter value) {
+    if (_filter == value) {
+      return;
+    }
+
+    _filter = value;
     notifyListeners();
   }
 
