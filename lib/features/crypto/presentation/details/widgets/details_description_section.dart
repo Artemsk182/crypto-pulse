@@ -58,9 +58,7 @@ class DetailsDescriptionSection extends StatelessWidget {
 
   String get _visibleDescription {
     final value = description?.trim();
-    if (value == null ||
-        value.isEmpty ||
-        value.startsWith('Seeded market snapshot')) {
+    if (value == null || value.isEmpty) {
       return 'Опис поки недоступний. Додаток показує кешовані ринкові дані й оновить цей блок, коли CoinGecko поверне деталі.';
     }
 

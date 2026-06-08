@@ -43,9 +43,7 @@ class CryptoRepository {
     }
 
     final description = cachedCoin.description;
-    if (description != null &&
-        description.isNotEmpty &&
-        !description.startsWith('Seeded market snapshot')) {
+    if (description != null && description.isNotEmpty) {
       return cachedCoin;
     }
 

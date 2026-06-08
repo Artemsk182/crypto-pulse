@@ -15,8 +15,6 @@ class SeedCoins {
       'low_24h': 76452.0,
       'price_change_percentage_24h': -1.01257,
       'last_updated': '2026-05-26T09:11:57.198Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'ethereum',
@@ -31,8 +29,6 @@ class SeedCoins {
       'low_24h': 2084.19,
       'price_change_percentage_24h': -1.06356,
       'last_updated': '2026-05-26T09:11:57.597Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'tether',
@@ -47,8 +43,6 @@ class SeedCoins {
       'low_24h': 0.998738,
       'price_change_percentage_24h': 0.00659,
       'last_updated': '2026-05-26T09:11:57.242Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'binancecoin',
@@ -63,8 +57,6 @@ class SeedCoins {
       'low_24h': 655.13,
       'price_change_percentage_24h': -0.75362,
       'last_updated': '2026-05-26T09:11:57.356Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'ripple',
@@ -79,8 +71,6 @@ class SeedCoins {
       'low_24h': 1.33,
       'price_change_percentage_24h': -1.33754,
       'last_updated': '2026-05-26T09:11:57.191Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'usd-coin',
@@ -95,8 +85,6 @@ class SeedCoins {
       'low_24h': 0.999476,
       'price_change_percentage_24h': 0.00272,
       'last_updated': '2026-05-26T09:11:57.282Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'solana',
@@ -111,8 +99,6 @@ class SeedCoins {
       'low_24h': 83.8,
       'price_change_percentage_24h': -1.937,
       'last_updated': '2026-05-26T09:11:57.114Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'tron',
@@ -127,8 +113,6 @@ class SeedCoins {
       'low_24h': 0.365503,
       'price_change_percentage_24h': 2.02288,
       'last_updated': '2026-05-26T09:11:43.454Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'figure-heloc',
@@ -143,8 +127,6 @@ class SeedCoins {
       'low_24h': null,
       'price_change_percentage_24h': null,
       'last_updated': '2026-05-24T03:06:45.343Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'dogecoin',
@@ -159,8 +141,6 @@ class SeedCoins {
       'low_24h': 0.100461,
       'price_change_percentage_24h': -1.35954,
       'last_updated': '2026-05-26T09:11:46.500Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'hyperliquid',
@@ -175,8 +155,6 @@ class SeedCoins {
       'low_24h': 58.66,
       'price_change_percentage_24h': -6.72056,
       'last_updated': '2026-05-26T09:11:46.231Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'usds',
@@ -191,8 +169,6 @@ class SeedCoins {
       'low_24h': 0.999411,
       'price_change_percentage_24h': -0.02049,
       'last_updated': '2026-05-26T09:11:54.602Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'zcash',
@@ -207,8 +183,6 @@ class SeedCoins {
       'low_24h': 610.32,
       'price_change_percentage_24h': -7.39793,
       'last_updated': '2026-05-26T09:11:45.879Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'leo-token',
@@ -223,8 +197,6 @@ class SeedCoins {
       'low_24h': 9.95,
       'price_change_percentage_24h': -0.55844,
       'last_updated': '2026-05-26T09:11:48.350Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'cardano',
@@ -239,8 +211,6 @@ class SeedCoins {
       'low_24h': 0.239553,
       'price_change_percentage_24h': -1.45141,
       'last_updated': '2026-05-26T09:11:48.628Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'monero',
@@ -255,8 +225,6 @@ class SeedCoins {
       'low_24h': 376.89,
       'price_change_percentage_24h': -2.91063,
       'last_updated': '2026-05-26T09:11:47.466Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'bitcoin-cash',
@@ -271,8 +239,6 @@ class SeedCoins {
       'low_24h': 344.3,
       'price_change_percentage_24h': -0.39345,
       'last_updated': '2026-05-26T09:11:48.409Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'chainlink',
@@ -287,8 +253,6 @@ class SeedCoins {
       'low_24h': 9.36,
       'price_change_percentage_24h': 0.00789,
       'last_updated': '2026-05-26T09:11:48.570Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'whitebit',
@@ -303,8 +267,6 @@ class SeedCoins {
       'low_24h': 56.26,
       'price_change_percentage_24h': -0.98199,
       'last_updated': '2026-05-26T09:11:44.455Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
     {
       'id': 'canton-network',
@@ -319,8 +281,6 @@ class SeedCoins {
       'low_24h': 0.162426,
       'price_change_percentage_24h': -1.49869,
       'last_updated': '2026-05-26T09:11:47.888Z',
-      'description':
-          'Seeded market snapshot. Pull to refresh for live CoinGecko data.',
     },
   ];
 }
